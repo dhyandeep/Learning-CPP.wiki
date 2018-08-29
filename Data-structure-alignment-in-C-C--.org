@@ -1,0 +1,64 @@
+* Structure Padding in C
+In a 32 bit machine, memory read will be done in 4 Bytes unit. Where as in a 64 bit machine, memory read will be done in 8 Bytes unit. So in each of this architecture, a read operation is performed in Word size very fast.
+*** Example 1
+consider this struct,
+
+    struct align
+    {
+        char a;
+        char b;
+        int c;
+    };
+
+in a 32 bit architecture, We expect the above struct should be stored in following way:
+
+|a|b|c|c|c|c|  total: 6 bytes
+
+
+But the compilers usually doesn't store this structure this way.
+The problem with following memory layout is that the 32 bit machine reads 4 bytes (1 word in x32) words. So the first 4 bytes will contain 2 
+
+char variables and partially 1 integer variable. If this partially occupied integer variable is need to be accessed, it requires another read for the remaining data and combining with the integer part of previous word. This combination step is a little bit complex operation.
+
+Generally, compilers will store the above structure in following memory layout
+
+|a|b| | |c|c|c|c| total: 8 bytes
+
+total: 8 bytes
+
+Two bytes after the variable b are reserved. So in this layout, we can access both the characters in first read, and the integer in second word read. Comparing to the previous case, this read is cheap because we have remove the costly combine operation for integer datatype.
+
+*** Example 2
+Consider another structure (in an x32 machine), which contains a double variable instead of an int in previous case.
+
+    struct align
+    {
+        char a;
+        char b;
+        double c;
+     };
+
+The memory alignment observed is as follows
+
+
+|a|b| | | | | | |c|c|c|c|c|c|c|c| total: 16 bytes
+
+
+Here, Number of padding bytes is decided considering the next variables datatype. 
+For instance, In a structure of only 2 variables (x32), if an integer is declared after a charecter datatype, then the charecter should be padded with 3 bytes considering that the next datatype is integer and we should avoid the costly combination operation.
+
+At the end, the struct should be padded to the padding of the maximum size of data type present.
+
+A simple tip for finding the alignment bits are as follows
+
+1byte datatype => can go to multiple of 1 byte memory slot
+
+2byte datatype => can go to multiple of 2 byte memory slot 
+
+4byte datatype => can go to multiple of 4 byte memory slot
+
+1byte datatype => can go to multiple of 8 byte memory slot
+
+
+Reference:
+https://en.wikipedia.org/wiki/Data_structure_alignment

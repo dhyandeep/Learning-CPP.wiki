@@ -37,7 +37,6 @@ Inside the client code, the first step is creating a socket using a function cal
 the following will be a rough client code
 
         struct sockaddr_in server_addr;
-	
         //store the address of server to connect
 	server_addr.sin_family = AF_INET;
 	server_addr.sin_port = htons(9002);
@@ -95,18 +94,18 @@ void *connection_handler(void* arg)
 
 For communicating to multiple clients, we will keep an while loop and accept all the incoming connections
 
-pthread_t conn_thread;
-while(client_max_count--)
-{
-    client_socket = accept(sock_fd, NULL,NULL);
-    if (pthread_create(&conn_thread, NULL, connection_handler, (void *)&client_socket) ) 
+    pthread_t conn_thread;
+    while(client_max_count--)
     {
-        perror("pthread_create");
-        continue;
-    } 
-}
+        client_socket = accept(sock_fd, NULL,NULL);
+        if (pthread_create(&conn_thread, NULL, connection_handler, (void *)&client_socket) )
+        {
+            perror("pthread_create");
+            continue;
+        }
+    }
 
- 
-Footnotes
+###  
+### Footnotes
 
 There are a lot of scope of improvisation in the code. Currently there are no error checks, no 2 way communication. Try adding these features, try a hands on with writing an http server and client which will help you understand how http works and how it uses the sockets internally. Understanding the protocol layer and internals should be the first priority.

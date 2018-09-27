@@ -55,5 +55,5 @@ the addition and subtraction operations can be replaced with ^ operation and it 
 if we want to swap first and last nibble of a byte, just left shift the byte by four places and bitwise 'or' it with the four byte right shifted result. 
 
     char a = 0xAF;
-    char swapped = (a<<4)||(a>>4);
+    char swapped = (a<<4)|(a>>4);
 	

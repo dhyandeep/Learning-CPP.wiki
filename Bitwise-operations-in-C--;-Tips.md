@@ -36,7 +36,7 @@ A number is even, when it last bit is zero and odd when the last bit is one. so 
     cout<<(a&1)<<endl;
 
 So, the above code will print 1 only when the number a is odd and it will print 0 only when its even.
-### Swap 3 variables without using temporary variable
+### Swap 2 variables without using temporary variable
 we can swap 2 variables without the 3rd variable using arithmetic operators like below code
 
     int a = 4;

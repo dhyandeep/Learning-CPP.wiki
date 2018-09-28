@@ -37,8 +37,8 @@ Mutexes will internally contain a binary variable and a queue of waiting tasks o
     //conceptual implementation
     struct mutex
     {
-	bool val;
-	TCB* block_queue;
+        bool val;
+        TCB* block_queue;
     };
 upon allocation of a mutex, 
 
@@ -58,8 +58,8 @@ conceptual implementation of semaphores
 
     struct semaphore
     {
-	int val;
-	TCB* block_queue;
+        int val;
+        TCB* block_queue;
     }
 
 ISRs can only make non blocking RTOS calls

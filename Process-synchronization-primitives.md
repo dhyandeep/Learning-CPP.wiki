@@ -14,7 +14,7 @@ Windows operating system mainly provides following synchronization primitives:
 Mutexes are sychronization primitives used to make surrounding code atomic.
 Why should we make a code atomic?
 
-Consider a scenario where 2 functions calls same functions at the same time?? which is using a global variable.
+Consider a scenario where 2 functions calls same functions at the same time. which is using a global variable.
 this can cause synchronization issues while accessing the shared global variable.
 
 For avoiding the dependencies, you should write a re-entrant code in theses situations

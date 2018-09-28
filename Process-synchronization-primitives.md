@@ -34,15 +34,15 @@ Basic operations that can be performed on a mutex are
 They can only be unlocked by the owned(locked) thread (used for controlling access to a shared resource).
 Mutexes will internally contain a binary variable and a queue of waiting tasks on that mutex
 
-//conceptual implementation
-struct mutex{
+    //conceptual implementation
+    struct mutex{
 	bool val;
 	TCB* block_queue;
-};
+    };
 upon allocation of a mutex, 
 
-var.queue = NULL;//initially no one waiting
-var.val = 1; //initially available
+    var.queue = NULL;//initially no one waiting
+    var.val = 1; //initially available
 
 if n tasks tries to aquire the mutex, only first will be succeeded other n-1 task will wait in queue
 when that task finishes, one of the other task in the queue starts to executed
@@ -52,13 +52,13 @@ when that task finishes, one of the other task in the queue starts to executed
 a multitasking safe counter that can be incremented and decremented atomically using API functions
 
 conceptual implementation of semaphores
-//similar data structure to mutex
-//differs in uses
+    //similar data structure to mutex
+    //differs in uses
 
-struct semaphore{
+    struct semaphore{
 	int val;
 	TCB* block_queue;
-}
+    }
 
 ISRs can only make non blocking RTOS calls
 its never safe to wait for a semaphore inside an interrupt service routine.

@@ -9,7 +9,7 @@ Windows operating system mainly provides following synchronization primitives:
 *  Condition Variables
 *  Events
 
-###Mutexes
+### Mutexes
 
 Mutexes are sychronization primitives used to make surrounding code atomic.
 Why should we make a code atomic?
@@ -47,7 +47,7 @@ var.val = 1; //initially available
 if n tasks tries to aquire the mutex, only first will be succeeded other n-1 task will wait in queue
 when that task finishes, one of the other task in the queue starts to executed
 
-###Counting semaphores
+### Counting semaphores
 
 a multitasking safe counter that can be incremented and decremented atomically using API functions
 
@@ -68,17 +68,17 @@ Both semaphores and mutexes can be used cross-process, but there are 2 main diff
 1. Semaphores are signalling mechanism whereas mutexes are locking mechanism
 2. The order of signalling is not important for semaphores. Whereas, the aquired thread should only release the mutex.
 
-###Condition Variables
+### Condition Variables
 
 A condition variable is generally used to avoid busy waiting (looping repeatedly while checking a condition) while waiting for a resource to become available. For example, if you have a thread (or multiple threads) that can't continue onward until a queue is empty, the busy waiting approach would be to very inefficient.
 Condition variables in windows cant be shared across processes, and they have no history like semaphores.
 
-###Events
+### Events
 
 Event objects are another signalling mechanism which can be used for cross process or cross thread synchronization.
 Unlike semaphore signals, it has only 2 states SET/RESET. Windows has two types of event objects namely, auto reset and manual reset events.  Auto reset events resets the event status once a single waiting thread is released. In manual reset Events, We should call ResetEvent function to reset the event after the waiting thread is released.
 
-###Critical sections
+### Critical sections
 
 Critical sections are very similar to Mutexes expect that they can't be used cross-process in windwos(usage is restricted across threads).
 They are faster compared to mutexes. This can be considered if performance of the synchronization mechanism is a concern.

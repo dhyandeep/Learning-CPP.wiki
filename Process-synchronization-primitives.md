@@ -35,7 +35,8 @@ They can only be unlocked by the owned(locked) thread (used for controlling acce
 Mutexes will internally contain a binary variable and a queue of waiting tasks on that mutex
 
     //conceptual implementation
-    struct mutex{
+    struct mutex
+    {
 	bool val;
 	TCB* block_queue;
     };
@@ -55,7 +56,8 @@ conceptual implementation of semaphores
     //similar data structure to mutex
     //differs in uses
 
-    struct semaphore{
+    struct semaphore
+    {
 	int val;
 	TCB* block_queue;
     }

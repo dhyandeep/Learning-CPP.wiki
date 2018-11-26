@@ -61,22 +61,22 @@ For the server, we will create the socket in the same way. and create the addres
 
 A rough server code will be like this:
 
-char server_message[256] = "hello client from server!";
-int sock_fd;
-sock_fd = socket(AF_INET, SOCK_STREAM, 0);
-//define server address of this server
-struct sockaddr_in sock_addr;
-sock_addr.sin_family = AF_INET;
-sock_addr.sin_port = htons(9002);
-sock_addr.sin_addr.s_addr = INADDR_ANY;
-//bind the socket to the above ip and port
-bind(sock_fd, (struct sockaddr*)&sock_addr,sizeof(sock_addr));
+    char server_message[256] = "hello client from server!";
+    int sock_fd;
+    sock_fd = socket(AF_INET, SOCK_STREAM, 0);
+    //define server address of this server
+    struct sockaddr_in sock_addr;
+    sock_addr.sin_family = AF_INET;
+    sock_addr.sin_port = htons(9002);
+    sock_addr.sin_addr.s_addr = INADDR_ANY;
+    //bind the socket to the above ip and port
+    bind(sock_fd, (struct sockaddr*)&sock_addr,sizeof(sock_addr));
 
-listen(sock_fd,5);
-int client_sock;
-client_sock = accept(sock_fd, NULL,NULL);
-send(client_sock, server_message, sizeof(server_message),0);
-printf("sent data to client");
+    listen(sock_fd,5);
+    int client_sock;
+    client_sock = accept(sock_fd, NULL,NULL);
+    send(client_sock, server_message, sizeof(server_message),0);
+    printf("sent data to client");
 
 ## Improving the server for multithreaded client handling.
 
@@ -84,13 +84,13 @@ We can improve the server code using multithreading. We will create a thread to 
 
 The minimal connection handler thread could be as follows:
 
-void *connection_handler(void* arg)
-{
-    char server_message[256] = "hello client from server!";
-    printf("entered connection handler thread\n");
-    int* client_socket = (int*) arg;
-    send(*client_socket, server_message, sizeof(server_message),0);
-}
+    void *connection_handler(void* arg)
+    {
+        char server_message[256] = "hello client from server!";
+        printf("entered connection handler thread\n");
+        int* client_socket = (int*) arg;
+        send(*client_socket, server_message, sizeof(server_message),0);
+    }
 
 For communicating to multiple clients, we will keep an while loop and accept all the incoming connections
 

@@ -1,8 +1,24 @@
+### Pointers in c/c++
+Pointers are the datatypes that can hold memory addresses.
+it enables the programmer to access memory locations. 
+Pointer variables are stored in stack memory as local variables. it may point to
+dynamically allocated heap memory blocks.
+Pointer allocation/deallocation scenarios:
+Dangling pointers: Dangling pointer points to a memory location that is already
+freed. Dangling pointer may cause runtime issues while freeing since it has been already freed. 
+Memory leak: Memory leak happens when a locally allocated pointer is not freed properly after the program execution.
+this may exist in memory even after program execution causing memory wastage.
+Contrary to Dangling pointers, Memory leak happens when we forget to deallocate an allocated memory. 
+Initialization of  a pointer:
+Uninitialized pointer can take a random undefined value at initalization. whereas null pointer points it to 0;
+A pointer that has not been initalized to anything (not even NULL) is called as wild pointer. 
+
 ### Finding custom allocated memory size
 There is no mechanism to find out the size of a memory pointed by a pointer.
 sizeof(*ptr) always return size of the pointer type, not the pointed memory size.
 Its always better to use custom allocator and to store the size of memory in the first 
 blocks of newly allocated memory.
+
 ```
 void* cust_allocate(size_t size) {
         void* mem = malloc(size+sizeof(size));

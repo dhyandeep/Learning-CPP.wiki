@@ -4,13 +4,12 @@ it enables the programmer to access memory locations.
 Pointer variables are stored in stack memory as local variables. it may point to
 dynamically allocated heap memory blocks.
 Pointer allocation/deallocation scenarios:
-Dangling pointers: Dangling pointer points to a memory location that is already
+1. Dangling pointers: Dangling pointer points to a memory location that is already
 freed. Dangling pointer may cause runtime issues while freeing since it has been already freed. 
-Memory leak: Memory leak happens when a locally allocated pointer is not freed properly after the program execution.
+2. Memory leak: Memory leak happens when a locally allocated pointer is not freed properly after the program execution.
 this may exist in memory even after program execution causing memory wastage.
 Contrary to Dangling pointers, Memory leak happens when we forget to deallocate an allocated memory. 
-Initialization of  a pointer:
-Uninitialized pointer can take a random undefined value at initalization. whereas null pointer points it to 0;
+3. Uninitialized pointer can take a random undefined value at initalization. whereas null pointer points it to 0;
 A pointer that has not been initalized to anything (not even NULL) is called as wild pointer. 
 
 ### Finding custom allocated memory size
@@ -40,7 +39,13 @@ In the above snippet, we allocate size+sizeof(size_t) for storing size of
 newly allocated bits in the first size_t block.
 
 ### Allocating 2d arrays in cpp
-Allocating 2d arrays in cpp is identical to c.
+
+Allocating 2d arrays can be done using
+1. mallocing double pointer
+2. mallocing single dimentional array of size mxn and accessing [i,j] using nxi+j where n is the 
+column size.
+3. Using array of pointers; each element of the pointer array stores pointer to an array size = row size.
+
 ```
         int m =10;
         int n = 2;

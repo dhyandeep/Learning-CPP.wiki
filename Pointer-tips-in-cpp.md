@@ -87,3 +87,15 @@ column size.
                 cout << std::endl;
         }
 ```
+### Void pointers
+Void pointers are generic pointer types that can hold any types of memory address.
+Void pointers cant be dereferenced, so following snippet will fail due to compilation error.
+
+```
+int a = 10;
+void* ptr = &a;
+printf("%d", *ptr);
+```
+
+calloc and malloc returns void* type which can be casted to the required type.
+void pointers can be used to implement generic functions.
